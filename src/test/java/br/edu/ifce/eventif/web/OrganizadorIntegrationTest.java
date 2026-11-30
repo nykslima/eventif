@@ -31,7 +31,6 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.flash;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.forwardedUrl;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.model;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.redirectedUrl;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -188,26 +187,32 @@ class OrganizadorIntegrationTest {
 
         mockMvc.perform(get("/organizador/eventos/{id}/editar", eventoAlheio.getId()))
                 .andExpect(status().isForbidden())
-                .andExpect(forwardedUrl("/error/403"));
+                .andExpect(view().name("error/403"))
+                .andExpect(content().string(containsString("403 - Acesso Negado")));
 
         mockMvc.perform(post("/organizador/eventos/{id}/excluir", eventoAlheio.getId()).with(csrf()))
                 .andExpect(status().isForbidden())
-                .andExpect(forwardedUrl("/error/403"));
+                .andExpect(view().name("error/403"))
+                .andExpect(content().string(containsString("403 - Acesso Negado")));
 
         mockMvc.perform(post("/organizador/eventos/{id}/encerrar", eventoAlheio.getId()).with(csrf()))
                 .andExpect(status().isForbidden())
-                .andExpect(forwardedUrl("/error/403"));
+                .andExpect(view().name("error/403"))
+                .andExpect(content().string(containsString("403 - Acesso Negado")));
 
         mockMvc.perform(get("/organizador/eventos/{id}/atividades", eventoAlheio.getId()))
                 .andExpect(status().isForbidden())
-                .andExpect(forwardedUrl("/error/403"));
+                .andExpect(view().name("error/403"))
+                .andExpect(content().string(containsString("403 - Acesso Negado")));
 
         mockMvc.perform(get("/organizador/atividades/{id}/inscritos", atividadeAlheia.getId()))
                 .andExpect(status().isForbidden())
-                .andExpect(forwardedUrl("/error/403"));
+                .andExpect(view().name("error/403"))
+                .andExpect(content().string(containsString("403 - Acesso Negado")));
 
         mockMvc.perform(post("/organizador/atividades/{id}/presencas", atividadeAlheia.getId()).with(csrf()))
                 .andExpect(status().isForbidden())
-                .andExpect(forwardedUrl("/error/403"));
+                .andExpect(view().name("error/403"))
+                .andExpect(content().string(containsString("403 - Acesso Negado")));
     }
 }

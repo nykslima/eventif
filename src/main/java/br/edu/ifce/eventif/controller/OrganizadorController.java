@@ -160,12 +160,13 @@ public class OrganizadorController {
         model.addAttribute("tipos", TipoAtividade.values());
 
         if (editarId != null) {
-            Atividade atividade = atividadeService.buscarAtividadeDoOrganizador(editarId, userDetails.getUsuario());
-            if (!atividade.getEvento().getId().equals(eventoId)) {
-                model.addAttribute("erro", "A atividade selecionada não pertence a este evento.");
-                model.addAttribute("atividadeForm", new AtividadeFormDTO());
-            } else {
+            try {
+                Atividade atividade = atividadeService.buscarAtividadeDoEventoDoOrganizador(
+                        eventoId, editarId, userDetails.getUsuario());
                 model.addAttribute("atividadeForm", AtividadeFormDTO.fromEntity(atividade));
+            } catch (BusinessException e) {
+                model.addAttribute("erro", e.getMessage());
+                model.addAttribute("atividadeForm", new AtividadeFormDTO());
             }
         } else {
             model.addAttribute("atividadeForm", new AtividadeFormDTO());

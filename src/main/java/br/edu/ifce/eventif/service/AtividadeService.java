@@ -48,6 +48,15 @@ public class AtividadeService {
         return atividade;
     }
 
+    @Transactional(readOnly = true)
+    public Atividade buscarAtividadeDoEventoDoOrganizador(Long eventoId, Long atividadeId, Usuario organizadorLogado) {
+        Atividade atividade = buscarAtividadeDoOrganizador(atividadeId, organizadorLogado);
+        if (!atividade.getEvento().getId().equals(eventoId)) {
+            throw new BusinessException("A atividade selecionada não pertence a este evento.");
+        }
+        return atividade;
+    }
+
     @Transactional
     public Atividade criarAtividade(Long eventoId, AtividadeFormDTO dto, Usuario organizadorLogado) {
         Evento evento = eventoService.buscarEventoDoOrganizador(eventoId, organizadorLogado);
