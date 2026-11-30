@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${evento.id != null} ? 'Editar Evento' : 'Novo Evento')}"></head>
+<body>
+
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div th:replace="~{fragments/layout :: mensagens}"></div>
+
+<main class="container py-4">
+    <div class="mb-3">
+        <a th:href="@{/organizador/eventos}" class="btn btn-sm btn-outline-secondary">
+            <i class="bi bi-arrow-left me-1"></i>Voltar para Meus Eventos
+        </a>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-white py-3">
+                    <h1 class="h4 fw-bold text-success mb-0"
+                        th:text="${evento.id != null} ? 'Editar Evento' : 'Cadastrar Novo Evento'">
+                        Cadastrar Novo Evento
+                    </h1>
+                </div>
+                <div class="card-body p-4">
+                    <form th:action="${evento.id != null} ? @{/organizador/eventos/{id}/editar(id=${evento.id})} : @{/organizador/eventos/novo}"
+                          th:object="${evento}"
+                          method="post"
+                          novalidate>
+                        <input type="hidden" th:field="*{id}">
+
+                        <div class="mb-3">
+                            <label for="titulo" class="form-label fw-semibold">Título do evento</label>
+                            <input type="text"
+                                   id="titulo"
+                                   th:field="*{titulo}"
+                                   class="form-control"
+                                   th:classappend="${#fields.hasErrors('titulo')} ? 'is-invalid'"
+                                   required>
+                            <div class="invalid-feedback" th:if="${#fields.hasErrors('titulo')}" th:errors="*{titulo}">
+                                Erro no título.
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="descricao" class="form-label fw-semibold">Descrição</label>
+                            <textarea id="descricao"
+                                      th:field="*{descricao}"
+                                      rows="4"
+                                      class="form-control"
+                                      th:classappend="${#fields.hasErrors('descricao')} ? 'is-invalid'"
+                                      required></textarea>
+                            <div class="invalid-feedback" th:if="${#fields.hasErrors('descricao')}" th:errors="*{descricao}">
+                                Erro na descrição.
+                            </div>
+                        </div>
+
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-6">
+                                <label for="local" class="form-label fw-semibold">Local</label>
+                                <input type="text"
+                                       id="local"
+                                       th:field="*{local}"
+                                       class="form-control"
+                                       th:classappend="${#fields.hasErrors('local')} ? 'is-invalid'"
+                                       required>
+                                <div class="invalid-feedback" th:if="${#fields.hasErrors('local')}" th:errors="*{local}">
+                                    Erro no local.
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="categoriaId" class="form-label fw-semibold">Categoria</label>
+                                <select id="categoriaId"
+                                        th:field="*{categoriaId}"
+                                        class="form-select"
+                                        th:classappend="${#fields.hasErrors('categoriaId')} ? 'is-invalid'"
+                                        required>
+                                    <option value="">Selecione uma categoria...</option>
+                                    <option th:each="cat : ${categorias}"
+                                            th:value="${cat.id}"
+                                            th:text="${cat.nome}">
+                                        Tecnologia
+                                    </option>
+                                </select>
+                                <div class="invalid-feedback" th:if="${#fields.hasErrors('categoriaId')}" th:errors="*{categoriaId}">
+                                    Erro na categoria.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <label for="dataInicio" class="form-label fw-semibold">Data de início</label>
+                                <input type="date"
+                                       id="dataInicio"
+                                       th:field="*{dataInicio}"
+                                       class="form-control"
+                                       th:classappend="${#fields.hasErrors('dataInicio')} ? 'is-invalid'"
+                                       required>
+                                <div class="invalid-feedback" th:if="${#fields.hasErrors('dataInicio')}" th:errors="*{dataInicio}">
+                                    Erro na data de início.
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="dataFim" class="form-label fw-semibold">Data de término</label>
+                                <input type="date"
+                                       id="dataFim"
+                                       th:field="*{dataFim}"
+                                       class="form-control"
+                                       th:classappend="${#fields.hasErrors('dataFim')} ? 'is-invalid'"
+                                       required>
+                                <div class="invalid-feedback" th:if="${#fields.hasErrors('dataFim')}" th:errors="*{dataFim}">
+                                    Erro na data de término.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-end gap-2">
+                            <a th:href="@{/organizador/eventos}" class="btn btn-outline-secondary">Cancelar</a>
+                            <button type="submit" class="btn btn-success">
+                                <i class="bi bi-check-lg me-1"></i>
+                                <span th:text="${evento.id != null} ? 'Salvar Alterações' : 'Criar Evento (Rascunho)'">
+                                    Salvar
+                                </span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+
+</body>
+</html>
