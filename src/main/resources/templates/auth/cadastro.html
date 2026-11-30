@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Cadastro de Participante')}"></head>
+<body>
+
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div th:replace="~{fragments/layout :: mensagens}"></div>
+
+<main class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-7 col-lg-5">
+            <div class="card shadow-sm border-0">
+                <div class="card-body p-4">
+                    <h1 class="h4 fw-bold text-center text-success mb-4">
+                        <i class="bi bi-person-plus me-2"></i>Criar Conta de Participante
+                    </h1>
+
+                    <form th:action="@{/cadastro}" th:object="${cadastro}" method="post" novalidate>
+                        <div class="mb-3">
+                            <label for="nome" class="form-label fw-semibold">Nome completo</label>
+                            <input type="text"
+                                   id="nome"
+                                   th:field="*{nome}"
+                                   class="form-control"
+                                   th:classappend="${#fields.hasErrors('nome')} ? 'is-invalid'"
+                                   placeholder="Seu nome completo"
+                                   required>
+                            <div class="invalid-feedback" th:if="${#fields.hasErrors('nome')}" th:errors="*{nome}">
+                                Erro no nome.
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="email" class="form-label fw-semibold">E-mail</label>
+                            <input type="email"
+                                   id="email"
+                                   th:field="*{email}"
+                                   class="form-control"
+                                   th:classappend="${#fields.hasErrors('email')} ? 'is-invalid'"
+                                   placeholder="seu.email@eventif.edu.br"
+                                   required>
+                            <div class="invalid-feedback" th:if="${#fields.hasErrors('email')}" th:errors="*{email}">
+                                Erro no e-mail.
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="senha" class="form-label fw-semibold">Senha</label>
+                            <input type="password"
+                                   id="senha"
+                                   th:field="*{senha}"
+                                   class="form-control"
+                                   th:classappend="${#fields.hasErrors('senha')} ? 'is-invalid'"
+                                   placeholder="Mínimo de 6 caracteres"
+                                   required>
+                            <div class="invalid-feedback" th:if="${#fields.hasErrors('senha')}" th:errors="*{senha}">
+                                Erro na senha.
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-success w-100 fw-semibold">
+                            Cadastrar
+                        </button>
+                    </form>
+
+                    <hr class="my-4">
+
+                    <p class="text-center text-muted small mb-0">
+                        Já possui cadastro?
+                        <a th:href="@{/login}" class="text-success fw-semibold text-decoration-none">
+                            Entrar no sistema
+                        </a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+
+</body>
+</html>

@@ -1,0 +1,31 @@
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: #f8f9fa;
+}
+
+main {
+    flex: 1 0 auto;
+}
+
+footer {
+    flex-shrink: 0;
+}
+
+.navbar-brand {
+    letter-spacing: 0.02em;
+}
+
+@media print {
+    .no-print,
+    nav,
+    footer,
+    .alert {
+        display: none !important;
+    }
+
+    body {
+        background-color: #ffffff;
+    }
+}
