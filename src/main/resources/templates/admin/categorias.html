@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Gerenciar Categorias')}"></head>
+<body>
+
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div th:replace="~{fragments/layout :: mensagens}"></div>
+
+<main class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="h3 fw-bold text-success mb-1">
+                <i class="bi bi-tags me-2"></i>Gerenciar Categorias
+            </h1>
+            <p class="text-muted mb-0">Cadastre, edite e remova categorias dos eventos acadêmicos.</p>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-4">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-white fw-semibold"
+                     th:text="${categoria.id != null} ? 'Editar Categoria' : 'Nova Categoria'">
+                    Nova Categoria
+                </div>
+                <div class="card-body">
+                    <form th:action="@{/admin/categorias/salvar}" th:object="${categoria}" method="post" novalidate>
+                        <input type="hidden" th:field="*{id}">
+
+                        <div class="mb-3">
+                            <label for="nome" class="form-label fw-semibold">Nome da categoria</label>
+                            <input type="text"
+                                   id="nome"
+                                   th:field="*{nome}"
+                                   class="form-control"
+                                   th:classappend="${#fields.hasErrors('nome')} ? 'is-invalid'"
+                                   placeholder="Ex.: Tecnologia"
+                                   required>
+                            <div class="invalid-feedback" th:if="${#fields.hasErrors('nome')}" th:errors="*{nome}">
+                                Erro no nome da categoria.
+                            </div>
+                        </div>
+
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-success">
+                                <i class="bi bi-check-lg me-1"></i>
+                                <span th:text="${categoria.id != null} ? 'Atualizar' : 'Salvar'">Salvar</span>
+                            </button>
+                            <a th:if="${categoria.id != null}"
+                               th:href="@{/admin/categorias}"
+                               class="btn btn-outline-secondary">
+                                Cancelar
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-8">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-white fw-semibold d-flex justify-content-between align-items-center">
+                    <span>Categorias Cadastradas</span>
+                    <span class="badge bg-secondary" th:text="${#lists.size(categorias)}">0</span>
+                </div>
+                <div class="card-body p-0">
+                    <div th:if="${#lists.isEmpty(categorias)}" class="p-4 text-center text-muted">
+                        Nenhuma categoria cadastrada até o momento.
+                    </div>
+
+                    <div th:if="${!#lists.isEmpty(categorias)}" class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="table-light">
+                            <tr>
+                                <th class="ps-3">#</th>
+                                <th>Nome</th>
+                                <th class="text-end pe-3">Ações</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr th:each="cat : ${categorias}">
+                                <td class="ps-3 text-muted" th:text="${cat.id}">1</td>
+                                <td class="fw-medium" th:text="${cat.nome}">Tecnologia</td>
+                                <td class="text-end pe-3">
+                                    <a th:href="@{/admin/categorias(editarId=${cat.id})}"
+                                       class="btn btn-sm btn-outline-primary me-1">
+                                        <i class="bi bi-pencil me-1"></i>Editar
+                                    </a>
+                                    <form th:action="@{/admin/categorias/{id}/excluir(id=${cat.id})}"
+                                          method="post"
+                                          class="d-inline"
+                                          onsubmit="return confirm('Deseja realmente excluir esta categoria?');">
+                                        <button type="submit" class="btn btn-sm btn-outline-danger">
+                                            <i class="bi bi-trash me-1"></i>Excluir
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+
+</body>
+</html>
