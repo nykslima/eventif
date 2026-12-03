@@ -7,8 +7,8 @@ Sistema web server-side (SSR) para divulgação, gerenciamento de eventos acadê
 ## Integrantes e Vídeo Explicativo
 
 - **Integrantes da equipe:**
-  - _[Preencher com o nome completo dos integrantes]_
-- **Vídeo explicativo:** _[Preencher com o link do vídeo]_
+  - Nykollas de Souza Lima
+- **Vídeo explicativo:** [Assistir demonstração do EventIF (Google Drive)](https://drive.google.com/file/d/1tZclmYGJEP5mYgzmjar2-V2xe-_7E7e0/view?usp=drive_link)
 
 ---
 
@@ -132,7 +132,6 @@ br.edu.ifce.eventif
 ### Status da Entrega (O que foi implementado / pendências)
 - **Requisitos obrigatórios:** todos os 14 requisitos funcionais (`RF01`–`RF14`), 7 regras de negócio (`RN01`–`RN07`), 7 requisitos de segurança (`RS01`–`RS07`), requisitos de interface (`RI01`–`RI03`) e requisitos técnicos (`RT01`–`RT05`) estão implementados e testados.
 - **Extras opcionais:** implementados `EX02` e `EX04` (atingindo o teto de `+1,0` ponto). Os extras `EX01` (lista de espera) e `EX03` (geração direta de PDF binário no servidor) não foram adotados; a emissão de certificado utiliza página imprimível via `@media print` / `window.print()` conforme `RF14`.
-- **Antes da submissão final:** preencher os nomes dos integrantes e o link do vídeo explicativo na seção inicial deste arquivo.
 
 ### Executando os Testes
 
