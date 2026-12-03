@@ -70,6 +70,7 @@ public class AtividadeService {
 
     @Transactional
     public Atividade editarAtividade(Long eventoId, Long atividadeId, AtividadeFormDTO dto, Usuario organizadorLogado) {
+        eventoService.buscarEventoDoOrganizador(eventoId, organizadorLogado);
         Atividade atividade = buscarAtividadeDoOrganizador(atividadeId, organizadorLogado);
         if (!atividade.getEvento().getId().equals(eventoId)) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Atividade não pertence ao evento informado.");
@@ -87,6 +88,7 @@ public class AtividadeService {
 
     @Transactional
     public void excluirAtividade(Long eventoId, Long atividadeId, Usuario organizadorLogado) {
+        eventoService.buscarEventoDoOrganizador(eventoId, organizadorLogado);
         Atividade atividade = buscarAtividadeDoOrganizador(atividadeId, organizadorLogado);
         if (!atividade.getEvento().getId().equals(eventoId)) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Atividade não pertence ao evento informado.");

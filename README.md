@@ -30,8 +30,8 @@ Sistema web server-side (SSR) para divulgação, gerenciamento de eventos acadê
 ## Pré-requisitos
 
 ### Opção A — Execução com Docker (recomendada)
-- Docker Engine / Docker Desktop
-- Docker Compose (`docker compose`)
+- Docker Engine 24+ / Docker Desktop
+- Docker Compose v2+ (`docker compose`)
 
 ### Opção B — Execução local sem Docker
 - JDK 21
@@ -128,6 +128,11 @@ br.edu.ifce.eventif
 ### Extras Implementados
 - **EX02 — Bloqueio de conflito de horários:** impede a inscrição de um participante em atividades cujos horários se sobreponham (`nova.inicio < existente.fim && nova.fim > existente.inicio`).
 - **EX04 — Testes unitários com JUnit 5 e Mockito:** cobertura da camada `service` (`EventoServiceTest` e `InscricaoServiceTest`) validando as regras `RN02`, `RN03`, `RN04`, `RN05`, `RN06`, `RN07`, `RS05`, `RS06` e `EX02`, além de testes de persistência (`@DataJpaTest`) e integração web (`MockMvc`).
+
+### Status da Entrega (O que foi implementado / pendências)
+- **Requisitos obrigatórios:** todos os 14 requisitos funcionais (`RF01`–`RF14`), 7 regras de negócio (`RN01`–`RN07`), 7 requisitos de segurança (`RS01`–`RS07`), requisitos de interface (`RI01`–`RI03`) e requisitos técnicos (`RT01`–`RT05`) estão implementados e testados.
+- **Extras opcionais:** implementados `EX02` e `EX04` (atingindo o teto de `+1,0` ponto). Os extras `EX01` (lista de espera) e `EX03` (geração direta de PDF binário no servidor) não foram adotados; a emissão de certificado utiliza página imprimível via `@media print` / `window.print()` conforme `RF14`.
+- **Antes da submissão final:** preencher os nomes dos integrantes e o link do vídeo explicativo na seção inicial deste arquivo.
 
 ### Executando os Testes
 

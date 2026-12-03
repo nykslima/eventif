@@ -11,6 +11,8 @@ import br.edu.ifce.eventif.repository.CategoriaRepository;
 import br.edu.ifce.eventif.repository.EventoRepository;
 import br.edu.ifce.eventif.repository.InscricaoRepository;
 import br.edu.ifce.eventif.repository.UsuarioRepository;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
@@ -61,6 +63,9 @@ class OrganizadorIntegrationTest {
 
     @Autowired
     private InscricaoRepository inscricaoRepository;
+
+    @PersistenceContext
+    private EntityManager entityManager;
 
     @Test
     @WithUserDetails("organizador@eventif.edu.br")
@@ -214,5 +219,59 @@ class OrganizadorIntegrationTest {
                 .andExpect(status().isForbidden())
                 .andExpect(view().name("error/403"))
                 .andExpect(content().string(containsString("403 - Acesso Negado")));
+
+        Usuario proprioOrg = usuarioRepository.findByEmail("organizador@eventif.edu.br").orElseThrow();
+        Evento eventoProprio = eventoRepository.findByOrganizadorIdOrderByDataInicioDesc(proprioOrg.getId()).getFirst();
+        Atividade atividadePropria = atividadeRepository.findByEventoId(eventoProprio.getId()).getFirst();
+
+        mockMvc.perform(post("/organizador/eventos/{eventoId}/atividades/{atividadeId}/excluir",
+                        eventoAlheio.getId(), atividadePropria.getId()).with(csrf()))
+                .andExpect(status().isForbidden())
+                .andExpect(view().name("error/403"))
+                .andExpect(content().string(containsString("403 - Acesso Negado")));
+    }
+
+    @Test
+    @WithUserDetails("organizador@eventif.edu.br")
+    void deveExcluirEventoComAtividadeSemInscricoesPorCascata() throws Exception {
+        Categoria tech = categoriaRepository.findByNome("Tecnologia").orElseThrow();
+        LocalDate inicio = LocalDate.now().plusDays(50);
+        LocalDate fim = inicio.plusDays(1);
+
+        mockMvc.perform(post("/organizador/eventos/novo")
+                        .with(csrf())
+                        .param("titulo", "Evento Descartável")
+                        .param("descricao", "Evento para exclusão")
+                        .param("local", "Campus")
+                        .param("dataInicio", inicio.toString())
+                        .param("dataFim", fim.toString())
+                        .param("categoriaId", tech.getId().toString()))
+                .andExpect(status().is3xxRedirection());
+
+        Evento evento = eventoRepository.findAll().stream()
+                .filter(e -> "Evento Descartável".equals(e.getTitulo()))
+                .findFirst()
+                .orElseThrow();
+
+        mockMvc.perform(post("/organizador/eventos/{eventoId}/atividades/salvar", evento.getId())
+                        .with(csrf())
+                        .param("titulo", "Atividade Sem Inscritos")
+                        .param("tipo", "PALESTRA")
+                        .param("ministrante", "Prof. Teste")
+                        .param("inicio", inicio.atTime(9, 0).format(DATE_TIME_FMT))
+                        .param("fim", inicio.atTime(10, 0).format(DATE_TIME_FMT))
+                        .param("cargaHoraria", "1")
+                        .param("vagas", "20"))
+                .andExpect(status().is3xxRedirection());
+
+        entityManager.flush();
+        entityManager.clear();
+
+        mockMvc.perform(post("/organizador/eventos/{id}/excluir", evento.getId()).with(csrf()))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(redirectedUrl("/organizador/eventos"))
+                .andExpect(flash().attributeExists("sucesso"));
+
+        assertThat(eventoRepository.findById(evento.getId())).isEmpty();
     }
 }

@@ -74,7 +74,12 @@
                             <span th:if="${insc.presente}" class="badge text-bg-success">
                                 <i class="bi bi-check-circle me-1"></i>Confirmada
                             </span>
-                            <span th:unless="${insc.presente}" class="badge text-bg-light border text-muted">
+                            <span th:if="${!insc.presente and ev.status.name() == 'ENCERRADO'}"
+                                  class="badge text-bg-secondary">
+                                <i class="bi bi-x-circle me-1"></i>Não confirmada
+                            </span>
+                            <span th:if="${!insc.presente and ev.status.name() != 'ENCERRADO'}"
+                                  class="badge text-bg-light border text-muted">
                                 <i class="bi bi-clock me-1"></i>Aguardando
                             </span>
                         </td>
